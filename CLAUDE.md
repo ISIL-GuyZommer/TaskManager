@@ -81,3 +81,11 @@ Only commands that can run today are listed. Add more here as projects and scrip
 - Check repository state: `git status`
 
 To be added once the projects exist: backend build, run API, run all tests, run a single test, frontend install/dev/build/test.
+
+## 9. Project Documentation
+
+- `PROJECT_PLAN.md` is the authoritative project roadmap.
+- Read `PROJECT_PLAN.md` at the beginning of each new development session.
+- Follow its architecture, technology choices, development steps, and learning checkpoints.
+- Do not skip steps or introduce future features without explicit approval from the user.
+- If there is a conflict between `PROJECT_PLAN.md` and a new instruction from the user, ask for clarification.
