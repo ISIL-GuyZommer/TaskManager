@@ -79,8 +79,9 @@ Never add a project reference or package that violates these rules.
 Only commands that can run today are listed. Add more here as projects and scripts become available.
 
 - Check repository state: `git status`
+- Build backend: `dotnet build backend/TaskManager.sln`
 
-To be added once the projects exist: backend build, run API, run all tests, run a single test, frontend install/dev/build/test.
+To be added once the projects exist: run API, run all tests, run a single test, frontend install/dev/build/test.
 
 ## 9. Project Documentation
 
