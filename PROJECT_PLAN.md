@@ -19,9 +19,9 @@ React (Vite+TS) --HTTP/JSON--> TaskManager.API --> TaskManager.Application --> T
 
 | Project | Contains | Must NOT contain |
 |---|---|---|
-| **Domain** | `TaskItem`, `TaskItemStatus`/`TaskPriority` enums, business rules (title required, cannot complete twice), domain exception | References to other projects/packages; DB, HTTP, DTOs |
+| **Domain** | `TaskItem`, `TaskItemStatus`/`TaskPriority` enums, business rules (title required), domain exception | References to other projects/packages; DB, HTTP, DTOs |
 | **Application** | `ITaskService`, `ITaskRepository`, `TaskService`, DTOs, validators (FluentValidation), manual mapping, `NotFoundException` | SQL, Dapper, ASP.NET types |
-| **Infrastructure** | `TaskRepository` (Dapper + stored procedures), SQL connection factory, `AddInfrastructure()` DI, SQL scripts | Business rules, controllers |
+| **Infrastructure** | `TaskRepository` (Dapper + stored procedures), SQL connection factory, `AddInfrastructure()` DI | Business rules, controllers |
 | **API** | Controllers, `Program.cs` (composition root), exception middleware -> ProblemDetails, CORS, Swagger | Business logic, SQL |
 
 ### Dependency directions
@@ -38,7 +38,7 @@ API -> Infrastructure -> Application -> Domain
 ### Data access
 - Dapper + Microsoft.Data.SqlClient, `CommandType.StoredProcedure` (no EF Core).
 - Procedures: `usp_Task_Create`, `usp_Task_Update`, `usp_Task_Delete`, `usp_Task_GetById`, `usp_Task_GetAll` (optional `@Status`, `@Search`).
-- **SQL scripts are run manually in SSMS** from numbered files in `database/` (table first, then procedures). DbUp is a later learning step (see step 11).
+- **SQL scripts are run manually in SSMS** from numbered files in the root `database/` folder, not inside the Infrastructure project (table first, then procedures). DbUp is a later learning step (see step 11).
 
 **API:** `GET /api/tasks?status=&search=`, `GET /api/tasks/{id}`, `POST /api/tasks`, `PUT /api/tasks/{id}`, `DELETE /api/tasks/{id}`.
 
@@ -46,6 +46,7 @@ API -> Infrastructure -> Application -> Domain
 ```
 ClaudeCodeCourse/
 ├─ CLAUDE.md
+├─ PROJECT_PLAN.md
 ├─ README.md
 ├─ .claude/                    # added gradually: settings.json, skills/, agents/
 ├─ database/                   # run manually in SSMS
